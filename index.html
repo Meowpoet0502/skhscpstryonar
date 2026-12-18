@@ -603,7 +603,47 @@
 
         <!-- Senior-Friendly 8-Scene AR Background Selector Bar (Added 🌀 爆旋陀螺 & 🐱🐶 小貓小狗) -->
         <div class="w-full bg-[#efe8d5] border-2 border-[#b89446]/60 rounded-xl p-2 mt-2.5 shadow-sm">
+                  <!-- CURATED GARMENT-MATCHED VIRTUAL BACKGROUND PICKER (Anti-Flicker Cached + Auto-Match) -->
+        <div class="w-full bg-[#f4efe0] border-2 border-[#2f5750]/45 rounded-xl p-2 mt-2.5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5 px-1">
+            <span class="text-xs sm:text-sm font-bold text-[#2f5750]">🖼️ 虛擬背景場景（跟衫相襯）：</span>
+            <span id="activeVirtualBgBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#2f5750] text-white">✨ 自動配襯衣服</span>
+          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-5 gap-1.5">
+            <button type="button" data-vbg="auto_match" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('auto_match')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#2f5750] text-white font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 shadow-sm transition">
+              <span class="text-base leading-none">✨</span><span>自動配襯</span>
+            </button>
+            <button type="button" data-vbg="real_cam" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('real_cam')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">📷</span><span>實景鏡頭</span>
+            </button>
+            <button type="button" data-vbg="grad_hall" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('grad_hall')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🎓</span><span>畢業禮堂</span>
+            </button>
+            <button type="button" data-vbg="imperial_palace" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('imperial_palace')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🏯</span><span>紫禁金殿</span>
+            </button>
+            <button type="button" data-vbg="jiangnan_garden" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('jiangnan_garden')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🏮</span><span>水墨園林</span>
+            </button>
+            <button type="button" data-vbg="ocean_voyage" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('ocean_voyage')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🌊</span><span>海天燈塔</span>
+            </button>
+            <button type="button" data-vbg="panda_bamboo" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('panda_bamboo')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🎋</span><span>翠竹熊貓</span>
+            </button>
+            <button type="button" data-vbg="celestial_clouds" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('celestial_clouds')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">☁️</span><span>瑤池雲海</span>
+            </button>
+            <button type="button" data-vbg="hk_retro" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('hk_retro')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🧋</span><span>港式冰室</span>
+            </button>
+            <button type="button" data-vbg="festive_night" onclick="if(window.selectVirtualBgPreset) window.selectVirtualBgPreset('festive_night')" style="touch-action:manipulation;" class="vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition">
+              <span class="text-base leading-none">🎄</span><span>星光雪夜</span>
+            </button>
+          </div>
+        </div>
+
+<div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5 px-1">
             <span class="text-xs sm:text-sm font-bold text-[#2f5750]">🏞️ 揀選 AR 風格畫面（自動配相襯虛擬背景）：</span>
             <button id="sceneVirtualBgBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold bg-[#2f5750] text-white shadow-sm transition">
               🖼️ 去實景配虛擬背景：開
@@ -6907,7 +6947,11 @@ const gradGownsData = [{"id": "skh_grad_classic", "name": "🎓 聖紀文畢業�
             ctx.drawImage(state.capturedPhotoImg, dx, dy, dw, dh);
           }
         } else {
-          drawVirtualBackdrop(ctx, w, h, timestamp);
+          if (state.virtualBgMode) {
+            drawCachedVirtualBackground(ctx, w, h);
+          } else {
+            drawVirtualBackdrop(ctx, w, h, timestamp);
+          }
         }
 
         const depthSorted = [...state.trackedPeople].sort((a, b) => a.head.radius - b.head.radius);
@@ -7809,10 +7853,6 @@ function doGet() {
         }
       }
 
-      function toggleVirtualBgMode() {
-        state.virtualBgMode = !state.virtualBgMode;
-        syncVirtualBgUI();
-
       const vbgPresetLabels = {
         auto_match: '✨ 自動配襯衣服',
         real_cam: '📷 實景鏡頭',
@@ -7825,46 +7865,54 @@ function doGet() {
         hk_retro: '🧋 懷舊港式冰室',
         festive_night: '🎄 星光聖誕雪夜'
       };
-      const activeVirtualBgBadge = document.getElementById('activeVirtualBgBadge');
 
       function syncVirtualBgPickerButtons() {
+        const badgeEl = document.getElementById('activeVirtualBgBadge');
         const curPreset = state.virtualBgMode ? (state.virtualBgPreset || 'auto_match') : 'real_cam';
-        if (activeVirtualBgBadge) {
+        if (badgeEl) {
           const eff = resolveEffectiveVirtualBgKey();
-          activeVirtualBgBadge.textContent = curPreset === 'auto_match'
+          badgeEl.textContent = curPreset === 'auto_match'
             ? `✨ 自動配襯：${(vbgPresetLabels[eff] || '').replace(/^[^ ]+ /, '')}`
             : (vbgPresetLabels[curPreset] || '🖼️ 虛擬背景');
         }
         document.querySelectorAll('.vbg-pick-btn').forEach(btn => {
           const isAct = btn.dataset.vbg === curPreset;
           btn.className = isAct
-            ? 'vbg-pick-btn py-1.5 px-1 rounded-xl bg-[#2f5750] text-white font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 shadow-sm transition'
-            : 'vbg-pick-btn py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition';
+            ? 'vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#2f5750] text-white font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 shadow-sm transition'
+            : 'vbg-pick-btn cursor-pointer py-1.5 px-1 rounded-xl bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/50 font-bold text-[11px] sm:text-xs flex flex-col items-center justify-center gap-0.5 transition';
         });
       }
 
-      document.querySelectorAll('.vbg-pick-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const pick = btn.dataset.vbg || 'auto_match';
-          if (pick === 'real_cam') {
-            state.virtualBgMode = false;
-            state.virtualBgPreset = 'real_cam';
-          } else {
-            state.virtualBgMode = true;
-            state.virtualBgPreset = pick;
-          }
-          window.__cachedVirtualBgSig = '';
-          syncVirtualBgUI();
-          syncVirtualBgPickerButtons();
-          showToast(`🖼️ 背景已切換：${vbgPresetLabels[pick] || pick}`);
-        });
-      });
-      syncVirtualBgPickerButtons();
+      window.selectVirtualBgPreset = function(pick) {
+        const chosen = pick || 'auto_match';
+        if (chosen === 'real_cam') {
+          state.virtualBgMode = false;
+          state.virtualBgPreset = 'real_cam';
+        } else {
+          state.virtualBgMode = true;
+          state.virtualBgPreset = chosen;
+        }
+        window.__cachedVirtualBgSig = '';
+        syncVirtualBgUI();
+        syncVirtualBgPickerButtons();
+        showToast(`🖼️ 背景已切換：${vbgPresetLabels[chosen] || chosen}`);
+      };
 
+      function toggleVirtualBgMode() {
+        state.virtualBgMode = !state.virtualBgMode;
+        if (state.virtualBgMode && (!state.virtualBgPreset || state.virtualBgPreset === 'real_cam')) {
+          state.virtualBgPreset = 'auto_match';
+        }
+        window.__cachedVirtualBgSig = '';
+        syncVirtualBgUI();
+        syncVirtualBgPickerButtons();
         showToast(state.virtualBgMode
           ? '🖼️ 已開啟「虛擬背景」：自動去實景並配搭相襯風格畫面！'
           : '📷 已切換回「實景鏡頭」背景！');
       }
+
+      // Initialize active state immediately on page load (outside toggleVirtualBgMode!)
+      syncVirtualBgPickerButtons();
 
       if (virtualBgToggleBtn) virtualBgToggleBtn.addEventListener('click', toggleVirtualBgMode);
       if (sceneVirtualBgBtn) sceneVirtualBgBtn.addEventListener('click', toggleVirtualBgMode);
