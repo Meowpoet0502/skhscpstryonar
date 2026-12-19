@@ -247,7 +247,8 @@
     #leftColumnSection {
       width: 100% !important;
     }
-</style>
+    .css-fullscreen-stage #fullscreenQuickHud, :fullscreen #fullscreenQuickHud, :-webkit-full-screen #fullscreenQuickHud { display: flex !important; }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#b83b2b] selection:text-white">
 
@@ -501,6 +502,23 @@
           </div>
 
           
+          <!-- Fullscreen-Only Floating Quick Control Bar (Visible automatically when in Fullscreen mode!) -->
+          <div id="fullscreenQuickHud" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-1.5 bg-[#1e2022]/85 backdrop-blur-sm border border-[#b89446]/70 rounded-2xl px-2.5 py-1.5 shadow-2xl max-w-[96%]">
+            <button type="button" onclick="const b=document.getElementById('nudgeCenterResetBtn'); if(b) b.click();" class="px-2.5 py-1.5 rounded-xl bg-[#2f5750] hover:bg-[#3d7067] active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1">
+              <span>🎯</span><span>自動對齊</span>
+            </button>
+            <button id="fsLockPosBtn" type="button" onclick="if(window.toggleGarmentPositionLock) window.toggleGarmentPositionLock()" class="px-2.5 py-1.5 rounded-xl bg-[#faf7ef]/95 text-[#1e2022] active:scale-95 text-xs sm:text-sm font-bold flex items-center gap-1">
+              <span>🔓</span><span>跟人中</span>
+            </button>
+            <button type="button" onclick="const b=document.getElementById('nudgeZoomInBtn'); if(b) b.click();" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs sm:text-sm font-bold">➕ 大</button>
+            <button type="button" onclick="const b=document.getElementById('nudgeZoomOutBtn'); if(b) b.click();" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs sm:text-sm font-bold">➖ 細</button>
+            <button type="button" onclick="const b=document.getElementById('nudgeUpBtn'); if(b) b.click();" class="px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs sm:text-sm font-bold">⬆️</button>
+            <button type="button" onclick="const b=document.getElementById('nudgeDownBtn'); if(b) b.click();" class="px-2 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 text-white text-xs sm:text-sm font-bold">⬇️</button>
+            <button type="button" onclick="const b=document.getElementById('capturePhotoBtn'); if(b) b.click();" class="px-3 py-1.5 rounded-xl bg-[#b83b2b] hover:bg-[#962e20] active:scale-95 text-white text-xs sm:text-sm font-bold flex items-center gap-1">
+              <span>📸</span><span>影相</span>
+            </button>
+          </div>
+
           <!-- Bottom Center Floating Snapshot Capture Button (Hidden to prevent overlap with main shutter bar) -->
           <div class="hidden">
             <button id="floatingSnapPhotoBtn" type="button" class="bg-[#b83b2b] hover:bg-[#962e20] active:scale-95 text-white px-5 py-2.5 rounded-full border-2 border-white/70 shadow-xl flex items-center gap-2 text-sm sm:text-base font-bold transition">
@@ -600,6 +618,64 @@
         
         
         
+
+        <!-- Compact Elder-Friendly Quick Adjust Bar (with collapsible Shoulder & Height sliders) -->
+        <div class="w-full bg-[#faf7ef] border border-[#b89446]/50 rounded-xl p-2 mt-2 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="nudgeUpBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬆️ 上移</button>
+              <button id="nudgeDownBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬇️ 下移</button>
+              <button id="nudgeLeftBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬅️</button>
+              <button id="nudgeRightBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➡️</button>
+              <button id="nudgeZoomInBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#b83b2b] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➕ 大</button>
+              <button id="nudgeZoomOutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#b83b2b] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➖ 細</button>
+              <button id="nudgeCenterResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#2f5750] text-white active:scale-95 text-xs font-bold">🎯 自動對齊</button>
+              <button id="toggleLockPosBtn" type="button" onclick="if(window.toggleGarmentPositionLock) window.toggleGarmentPositionLock()" class="px-2.5 py-1.5 rounded-lg bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/70 active:scale-95 text-xs font-bold">🔓 跟人中</button>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#efe8d5]/85 border border-[#b89446]/55 rounded-lg px-2 py-1">
+              <span class="text-xs font-bold text-[#b83b2b] shrink-0">🔖 朱印：</span>
+              <input id="studentSealNameInput" type="text" maxlength="6" value="聖紀文" placeholder="輸入中文名字" class="w-24 sm:w-28 bg-white/95 border border-[#b89446]/55 rounded px-1.5 py-0.5 text-xs font-bold text-[#1e2022] focus:outline-none focus:border-[#b83b2b]" />
+              <button id="toggleSealVisibleBtn" type="button" class="px-2 py-0.5 rounded bg-[#b83b2b] text-white text-xs font-bold shadow-sm transition shrink-0">顯示</button>
+            </div>
+            <button id="toggleManualSlidersBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] border border-[#b89446]/60 text-[#2f5750] text-xs font-bold">🎛️ 調肩/衫高 ▾</button>
+          </div>
+
+          <div id="manualShoulderHeightDrawer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 mt-2 border-t border-[#b89446]/30">
+            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span>↔️ 肩膀闊度</span>
+                <span id="scaleWidthVal" class="font-mono text-[#b83b2b]">100%</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="shoulderNarrowBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➖</button>
+                <input id="scaleWidthSlider" type="range" min="55" max="165" value="100" class="w-full" />
+                <button id="shoulderWideBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➕</button>
+              </div>
+            </div>
+            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span>↕️ 衫身長度</span>
+                <span id="scaleHeightVal" class="font-mono text-[#b83b2b]">100%</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="heightShortBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➖</button>
+                <input id="scaleHeightSlider" type="range" min="55" max="165" value="100" class="w-full" />
+                <button id="heightTallBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➕</button>
+              </div>
+            </div>
+            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
+              <div class="flex items-center justify-between text-xs font-bold mb-1">
+                <span>⬆️ 領口高低</span>
+                <span id="neckOffsetYVal" class="font-mono text-[#2f5750]">0 px</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button id="collarUpStepBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">⬆️</button>
+                <input id="neckOffsetYSlider" type="range" min="-90" max="90" value="0" class="w-full" />
+                <button id="collarDownStepBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">⬇️</button>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Senior-Friendly 8-Scene AR Background Selector Bar (Added 🌀 爆旋陀螺 & 🐱🐶 小貓小狗) -->
         <div class="w-full bg-[#efe8d5] border-2 border-[#b89446]/60 rounded-xl p-2 mt-2.5 shadow-sm">
@@ -714,62 +790,7 @@
           </div>
         </div>
 
-        <!-- Compact Elder-Friendly Quick Adjust Bar (with collapsible Shoulder & Height sliders) -->
-        <div class="w-full bg-[#faf7ef] border border-[#b89446]/50 rounded-xl p-2 mt-2 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-1.5">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="nudgeUpBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬆️ 上移</button>
-              <button id="nudgeDownBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬇️ 下移</button>
-              <button id="nudgeLeftBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">⬅️</button>
-              <button id="nudgeRightBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#2f5750] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➡️</button>
-              <button id="nudgeZoomInBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#b83b2b] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➕ 大</button>
-              <button id="nudgeZoomOutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] hover:bg-[#b83b2b] hover:text-white active:scale-95 border border-[#b89446]/60 text-xs font-bold">➖ 細</button>
-              <button id="nudgeCenterResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#2f5750] text-white active:scale-95 text-xs font-bold">🎯 自動對齊</button>
-            </div>
-            <div class="flex items-center gap-1.5 bg-[#efe8d5]/85 border border-[#b89446]/55 rounded-lg px-2 py-1">
-              <span class="text-xs font-bold text-[#b83b2b] shrink-0">🔖 朱印：</span>
-              <input id="studentSealNameInput" type="text" maxlength="6" value="聖紀文" placeholder="輸入中文名字" class="w-24 sm:w-28 bg-white/95 border border-[#b89446]/55 rounded px-1.5 py-0.5 text-xs font-bold text-[#1e2022] focus:outline-none focus:border-[#b83b2b]" />
-              <button id="toggleSealVisibleBtn" type="button" class="px-2 py-0.5 rounded bg-[#b83b2b] text-white text-xs font-bold shadow-sm transition shrink-0">顯示</button>
-            </div>
-            <button id="toggleManualSlidersBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#efe8d5] border border-[#b89446]/60 text-[#2f5750] text-xs font-bold">🎛️ 調肩/衫高 ▾</button>
-          </div>
 
-          <div id="manualShoulderHeightDrawer" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 mt-2 border-t border-[#b89446]/30">
-            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
-              <div class="flex items-center justify-between text-xs font-bold mb-1">
-                <span>↔️ 肩膀闊度</span>
-                <span id="scaleWidthVal" class="font-mono text-[#b83b2b]">100%</span>
-              </div>
-              <div class="flex items-center gap-1">
-                <button id="shoulderNarrowBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➖</button>
-                <input id="scaleWidthSlider" type="range" min="55" max="165" value="100" class="w-full" />
-                <button id="shoulderWideBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➕</button>
-              </div>
-            </div>
-            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
-              <div class="flex items-center justify-between text-xs font-bold mb-1">
-                <span>↕️ 衫身長度</span>
-                <span id="scaleHeightVal" class="font-mono text-[#b83b2b]">100%</span>
-              </div>
-              <div class="flex items-center gap-1">
-                <button id="heightShortBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➖</button>
-                <input id="scaleHeightSlider" type="range" min="55" max="165" value="100" class="w-full" />
-                <button id="heightTallBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">➕</button>
-              </div>
-            </div>
-            <div class="bg-[#efe8d5]/75 rounded-lg p-2 border border-[#b89446]/40">
-              <div class="flex items-center justify-between text-xs font-bold mb-1">
-                <span>⬆️ 領口高低</span>
-                <span id="neckOffsetYVal" class="font-mono text-[#2f5750]">0 px</span>
-              </div>
-              <div class="flex items-center gap-1">
-                <button id="collarUpStepBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">⬆️</button>
-                <input id="neckOffsetYSlider" type="range" min="-90" max="90" value="0" class="w-full" />
-                <button id="collarDownStepBtn" type="button" class="px-2 py-0.5 rounded bg-white border border-[#b89446]/60 text-xs font-bold">⬇️</button>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- Mobile Horizontal Fast-Switch Wardrobe Dock (手機專屬一鍵換衫滑動欄) -->
         <div id="mobileQuickGarmentDock" class="w-full bg-[#efe8d5]/90 border border-[#b89446]/40 rounded-xl p-2 my-2 flex items-center gap-2 overflow-x-auto select-none shadow-inner no-scrollbar">
@@ -3780,7 +3801,18 @@ const gradGownsData = [{"id": "skh_grad_classic", "name": "🎓 聖紀文畢業�
         if ((state.cameraActive || state.photoTryOnActive) && !state.virtualActorMode) {
           const manualCount = state.demoPersonCount || 0;
           const maxCap = manualCount === 1 ? 1 : (manualCount >= 2 ? manualCount : 4);
-          state.rawDetectedHeads.slice(0, maxCap).forEach(hDet => targets.push({ ...hDet, isVirtual: false }));
+          let rankedHeads = [...state.rawDetectedHeads];
+          if (maxCap === 1 && rankedHeads.length > 1) {
+            const locked = (state.trackedPeople && state.trackedPeople.length > 0 && !state.trackedPeople[0].isVirtual)
+              ? state.trackedPeople[0].head
+              : null;
+            rankedHeads.sort((a, b) => {
+              const scoreA = (a.radius || 0.08) * 3.5 + (locked ? (0.95 / (Math.hypot(a.x - locked.x, a.y - locked.y) + 0.10)) : (0.4 / (Math.abs(a.x - 0.5) + 0.25)));
+              const scoreB = (b.radius || 0.08) * 3.5 + (locked ? (0.95 / (Math.hypot(b.x - locked.x, b.y - locked.y) + 0.10)) : (0.4 / (Math.abs(b.x - 0.5) + 0.25)));
+              return scoreB - scoreA;
+            });
+          }
+          rankedHeads.slice(0, maxCap).forEach(hDet => targets.push({ ...hDet, isVirtual: false }));
 
           if (targets.length === 0 && state.primaryPoseShoulders && now - state.primaryPoseShoulders.timestamp < 900) {
             const pd = state.primaryPoseShoulders;
@@ -3880,7 +3912,32 @@ const gradGownsData = [{"id": "skh_grad_classic", "name": "🎓 聖紀文畢業�
         return targets;
       }
 
+      window.toggleGarmentPositionLock = function(forceState) {
+        state.lockPosition = (typeof forceState === 'boolean') ? forceState : !state.lockPosition;
+        const locked = !!state.lockPosition;
+        const b1 = document.getElementById('toggleLockPosBtn');
+        const b2 = document.getElementById('fsLockPosBtn');
+        if (b1) {
+          b1.textContent = locked ? '🔒 已鎖定' : '🔓 跟人中';
+          b1.className = locked
+            ? 'px-2.5 py-1.5 rounded-lg bg-[#b83b2b] text-white border border-[#b83b2b] active:scale-95 text-xs font-bold shadow-sm'
+            : 'px-2.5 py-1.5 rounded-lg bg-[#faf7ef] text-[#1e2022] border border-[#b89446]/70 active:scale-95 text-xs font-bold';
+        }
+        if (b2) {
+          b2.innerHTML = locked ? '<span>🔒</span><span>已鎖定</span>' : '<span>🔓</span><span>跟人中</span>';
+          b2.className = locked
+            ? 'px-2.5 py-1.5 rounded-xl bg-[#b83b2b] text-white active:scale-95 text-xs sm:text-sm font-bold flex items-center gap-1'
+            : 'px-2.5 py-1.5 rounded-xl bg-[#faf7ef]/95 text-[#1e2022] active:scale-95 text-xs sm:text-sm font-bold flex items-center gap-1';
+        }
+        showToast(locked ? '🔒 已鎖定衫位！現在衣服不會再走位，可直接拍照' : '🔓 已解鎖，恢復自動追蹤人臉');
+      };
+
       function updateMultiPersonKinematics(timeMs) {
+        // When user locks position, keep current garment & hat coordinates 100% frozen (zero drift!)
+        if (state.lockPosition && state.trackedPeople && state.trackedPeople.length > 0) {
+          state.trackedPeople.forEach(p => { p.clothSwingX *= 0.7; p.clothSwingVx = 0; });
+          return;
+        }
         const w = arCanvas.width || 800;
         const h = arCanvas.height || 600;
         const aspectWH = w / h;
@@ -3928,12 +3985,25 @@ const gradGownsData = [{"id": "skh_grad_classic", "name": "🎓 聖紀文畢業�
             bestPerson.landmarks6 = tgt.landmarks6 || bestPerson.landmarks6;
           }
 
-          // Proven v13 continuous head tracking: always active on every frame (never freezes to 0!)
+          // Exhibition-grade anti-drift stabilization: dead-zone when still + 3-frame hysteresis against sudden passer-by spikes!
           const moveDist = Math.hypot(tgt.x - bestPerson.head.x, tgt.y - bestPerson.head.y);
+          if (!bestPerson.isVirtual && moveDist > 0.22) {
+            bestPerson._jumpHoldCount = (bestPerson._jumpHoldCount || 0) + 1;
+            if (bestPerson._jumpHoldCount < 3) {
+              // Ignore transient 1-2 frame jump spikes (prevents garment flying away to passers-by!)
+              updatedPeople.push(bestPerson);
+              return;
+            }
+          } else {
+            bestPerson._jumpHoldCount = 0;
+          }
+          const sizeDiff = Math.abs((tgt.radius || bestPerson.head.radius) - bestPerson.head.radius);
           const alpha = bestPerson.isVirtual
-            ? 0.25
-            : (moveDist > 0.025 ? 0.54 : (moveDist > 0.005 ? 0.30 : 0.12));
-          const alphaSize = bestPerson.isVirtual ? 0.15 : 0.26;
+            ? 0.22
+            : (moveDist > 0.06 ? 0.38 : (moveDist > 0.015 ? 0.18 : (moveDist > 0.008 ? 0.08 : 0.025)));
+          const alphaSize = bestPerson.isVirtual
+            ? 0.14
+            : (sizeDiff > 0.025 ? 0.18 : (sizeDiff > 0.008 ? 0.08 : 0.025));
 
           bestPerson.head.x += (tgt.x - bestPerson.head.x) * alpha;
           bestPerson.head.y += (tgt.y - bestPerson.head.y) * alpha;
@@ -4947,7 +5017,7 @@ const gradGownsData = [{"id": "skh_grad_classic", "name": "🎓 聖紀文畢業�
 
         const collarPivotX = drawW * collarRatioX;
         const collarPivotY = drawH * collarRatioY;
-        const swayAngle = (person.clothSwingX * 0.0018) * state.headFollowStrength;
+        const swayAngle = Math.max(-0.08, Math.min(0.08, (person.clothSwingX * 0.0005) * state.headFollowStrength));
 
         ctx.save();
         ctx.imageSmoothingEnabled = true;
